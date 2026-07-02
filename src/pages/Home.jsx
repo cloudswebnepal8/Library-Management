@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar";
+import BookForm from "../components/BookForm";
 
 function Home() {
   return (
@@ -8,7 +9,7 @@ function Home() {
         buttonLink="/books"
       />
 
-      <h2>Home Page</h2>
+      <BookForm />
     </>
   );
 }

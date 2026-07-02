@@ -1,0 +1,40 @@
+.container{
+    width:80%;
+    margin:auto;
+    color:white;
+}
+
+.stats-container{
+    display:flex;
+    gap:25px;
+    margin:40px 0;
+}
+
+.stats-card{
+    background:#1a2233;
+    padding:25px;
+    border-radius:10px;
+    width:250px;
+}
+
+.book-card{
+    background:#1a2233;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.delete-btn{
+    margin-top:15px;
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.empty-state{
+    text-align:center;
+    margin-top:80px;
+}
