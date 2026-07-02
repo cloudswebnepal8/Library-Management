@@ -1,0 +1,42 @@
+.navbar {
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 0 20px 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-bottom: 1px solid #2c3445;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo h1 {
+  color: white;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  color: white;
+  font-size: 40px;
+}
+
+.nav-btn {
+  text-decoration: none;
+  background: #2f66ff;
+  color: white;
+  padding: 14px 26px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-btn:hover {
+  background: #2454db;
+}
