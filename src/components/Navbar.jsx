@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { FaBook } from "react-icons/fa";
+import { LuBook } from "react-icons/lu";
 
 function Navbar({ buttonText, buttonLink }) {
   return (
     <nav className="navbar">
       <div className="logo">
-        <FaBook className="logo-icon" />
+       <LuBook className="logo-icon" />
         <h1>Library Management</h1>
       </div>
 

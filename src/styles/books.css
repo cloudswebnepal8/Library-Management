@@ -1,40 +1,284 @@
-.container{
-    width:80%;
-    margin:auto;
-    color:white;
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+  width: 85%;
+  max-width: 1500px;
+  margin: 40px auto;
 }
 
-.stats-container{
+/* =========================================
+   STATS SECTION
+========================================= */
+
+.stats-container {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 35px;
+  margin-top: 80px;
+}
+
+.stats-card {
+
+    width: 400px;
+
+    height: 125px;
+
+    background: #171f2d;
+
+    border: 1px solid #252f42;
+
+    border-radius: 18px;
+
+    padding: 28px 34px;
+
+    transition: .25s;
+
     display:flex;
-    gap:25px;
-    margin:40px 0;
+    flex-direction:column;
+    justify-content:center;
+
+    flex:none;
 }
 
-.stats-card{
-    background:#1a2233;
-    padding:25px;
-    border-radius:10px;
-    width:250px;
+
+/* .stats-card:hover {
+  border-color: #3564e8;
+  transform: translateY(-2px);
 }
 
-.book-card{
-    background:#1a2233;
-    padding:20px;
-    border-radius:10px;
-    margin-bottom:20px;
+.stats-card:hover {
+  transform: translateY(-2px);
+  border-color: #3b82f6;
+} */
+
+.stats-card h2 {
+  color: #ffffff;
+
+  font-size: 19px;
+
+  font-weight: 700;
+
+  margin-bottom: 14px;
+}
+.stats-card p {
+  color: white;
+
+  font-size: 40px;
+
+  font-weight: 700;
 }
 
-.delete-btn{
-    margin-top:15px;
-    background:#ef4444;
-    color:white;
-    border:none;
-    padding:10px 18px;
-    border-radius:6px;
-    cursor:pointer;
+/* ==========================
+   EMPTY STATE
+========================== */
+
+.empty-state {
+  margin-top: 70px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.empty-state{
+.empty-image {
+  width: 300px;
+  opacity: .95;
+}
+
+.empty-state p {
+  margin-top: 20px;
+
+  font-size: 18px;
+
+  color: #9ca3af;
+}
+
+/* =========================================
+   TABLE CONTAINER
+========================================= */
+
+.table-container {
+  margin-top: 20px;
+  background: #171f2d;
+  border: 1px solid #252f42;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  
+}
+
+.table-title {
+  font-size: 18px;
+
+  font-weight: 600;
+
+  margin-bottom: 20px;
+  margin-top: 5px;
+
+  color: white;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.book-table thead th {
+  color: #9ca3af;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  text-align: left;
+
+  padding: 8px 14px;
+
+  border-bottom: 1px solid #2a3446;
+}
+
+.book-table tbody td {
+  color: white;
+
+  font-size: 16px;
+
+  padding: 4px 10px;
+
+  border-bottom: 1px solid #2a3446;
+}
+
+.book-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.book-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+  transition: 0.25s;
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+.status-available {
+
+  color:#22c55e;
+
+  font-weight: 450;
+}
+
+.status-issued {
+
+  color:#facc15;
+
+  font-weight: 450;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.action-buttons {
+  display: flex;
+
+  gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+
+  border: none;
+
+  border-radius: 18px;
+
+  padding: 1px 1px;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.edit-btn {
+
+  background: #22c55e;
+}
+
+.edit-btn:hover {
+
+  background: #16a34a;
+}
+
+.delete-btn {
+
+  background: #ef4444;
+}
+
+.delete-btn:hover {
+
+  background: #dc2626;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+
+    margin-top:60px;
+
+    padding:28px 0;
+
+    border-top:1px solid #1f2a3d;
+
     text-align:center;
-    margin-top:80px;
+}
+
+.footer p{
+
+    color:#8b95a7;
+
+    font-size:15px;
+}
+
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .stats-container {
+    display: flex;
+    gap: 32px;
+
+    margin-bottom: 50px;
+
+    justify-content: flex-start;
+}
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .book-table {
+    min-width: 700px;
+  }
 }

@@ -1,8 +1,15 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { toast } from "react-toastify";
+
 import { getBooks, saveBooks } from "../utils/localStorage";
 
 function BookForm() {
+  const navigate = useNavigate();
+  const { id } = useParams();
+
+  const isEditing = Boolean(id);
+
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [language, setLanguage] = useState("");
@@ -10,7 +17,23 @@ function BookForm() {
 
   const [errors, setErrors] = useState({});
 
-  const navigate = useNavigate();
+// eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => {
+    if (isEditing) {
+      const books = getBooks();
+
+      const book = books.find(
+        (book) => String(book.id) === id
+      );
+
+      if (book) {
+        setTitle(book.title);
+        setAuthor(book.author);
+        setLanguage(book.language);
+        setStatus(book.status);
+      }
+    }
+  }, [id, isEditing]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -26,41 +49,68 @@ function BookForm() {
     }
 
     if (!language) {
-      newErrors.language = "Please Select a language...";
+      newErrors.language = "Please Select a Language...";
     }
 
     if (!status) {
-      newErrors.status = "Please Enter Valid Status...";
+      newErrors.status = "Please Select Status...";
     }
 
     setErrors(newErrors);
 
-    if (Object.keys(newErrors).length === 0) {
-      const books = getBooks();
+    if (Object.keys(newErrors).length !== 0) return;
 
-const newBook = {
-  id: Date.now(),
-  title,
-  author,
-  language,
-  status,
-};
+    const books = getBooks();
 
-books.push(newBook);
+    if (isEditing) {
+      const updatedBooks = books.map((book) =>
+        String(book.id) === id
+          ? {
+              ...book,
+              title,
+              author,
+              language,
+              status,
+            }
+          : book
+      );
 
-saveBooks(books);
+      saveBooks(updatedBooks);
 
-navigate("/books");
+      toast.success("Book Updated Successfully", {
+        position: "top-right",
+        autoClose: 3000,
+      });
+    } else {
+      const newBook = {
+        id: Date.now(),
+        title,
+        author,
+        language,
+        status,
+      };
+
+      books.push(newBook);
+
+      saveBooks(books);
+
+      toast.success("Book Added Successfully", {
+        position: "top-right",
+        autoClose: 3000,
+      });
     }
+
+    navigate("/books");
   };
 
   return (
     <div className="form-container">
       <div className="form-card">
-        <h2>Add New Book</h2>
+        <h2>
+          {isEditing ? "Edit Book" : "Add New Book"}
+        </h2>
 
         <form onSubmit={handleSubmit}>
-
           <div className="form-group">
             <label>Title</label>
 
@@ -99,9 +149,9 @@ navigate("/books");
               onChange={(e) => setLanguage(e.target.value)}
             >
               <option value="">Choose a Language</option>
-              <option>English</option>
-              <option>Nepali</option>
-              <option>Hindi</option>
+              <option>ENGLISH</option>
+              <option>HINDI</option>
+              <option>GUJARATI</option>
             </select>
 
             {errors.language && (
@@ -116,9 +166,9 @@ navigate("/books");
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >
-              <option value="">Choose an option</option>
-              <option>Available</option>
-              <option>Issued</option>
+              <option value="">Choose Status</option>
+              <option>AVAILABLE</option>
+              <option>ISSUED</option>
             </select>
 
             {errors.status && (
@@ -127,9 +177,8 @@ navigate("/books");
           </div>
 
           <button type="submit">
-            Add Book
+            {isEditing ? "Update Book" : "Add Book"}
           </button>
-
         </form>
       </div>
     </div>

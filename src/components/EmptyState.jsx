@@ -1,8 +1,15 @@
+import emptyImage from "../assets/empty.png";
+
 function EmptyState() {
   return (
     <div className="empty-state">
-      <h2>No books found</h2>
-      <p>Add your first book.</p>
+      <img
+        src={emptyImage}
+        alt="No books"
+        className="empty-image"
+      />
+
+      <p>No books found in the library.</p>
     </div>
   );
 }
